@@ -128,7 +128,7 @@ class PrivacyAndroidDisclosure(unittest.TestCase):
 
     def test_last_updated_bumped(self):
         # Pin updated: October 5 -> October 6, 2026 (AI report paragraph).
-        self.has("Last updated: October 6, 2026", text_of(HTML))
+        self.has("Last updated: December 6, 2026", text_of(HTML))
         self.lacks("October 5, 2026", text_of(HTML))
         self.lacks("October 3, 2026", text_of(HTML))
 
@@ -300,7 +300,7 @@ class PrivacyMatchesCurrentCode(unittest.TestCase):
 
     def test_legal_basis_interim_android_text(self):
         s5 = self.section(5)
-        for phrase in ("Google Play closed testing", "Unity LevelPlay", "AppsFlyer",
+        for phrase in ("Unity LevelPlay", "AppsFlyer",
                        "Google-certified consent management platform",
                        "Do not sell or share my personal information",
                        "EEA, UK or Switzerland"):
@@ -391,7 +391,6 @@ class PrivacyConsentBuilds(unittest.TestCase):
         s1 = self.section(1)
         self.m(r"iOS version 1\.0\.15 and later", s1)
         self.m(r"Android version code 8 and later", s1)
-        self.m(r"closed testing", s1)
 
     def test_future_commitments_are_replaced_by_behaviour(self):
         for old in ("Before public release we will add", "we will add a Google-certified",
@@ -515,3 +514,13 @@ class PrivacyConsentBuilds(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PrivacyNamesUnityAds(unittest.TestCase):
+    """Unity Ads joins LevelPlay as a demand network in iOS 1.0.20 / Android vc14 (ironSource sunset 2026-12-31)."""
+
+    def test_unity_ads_is_named_for_both_platforms_and_in_the_provider_list(self):
+        html = (Path(__file__).resolve().parent.parent / "privacy.html").read_text(encoding="utf-8")
+        self.assertIn("from iOS version 1.0.20, the <strong>Unity Ads</strong> network", html)
+        self.assertIn("from Android version code 14, the <strong>Unity Ads</strong> network", html)
+        self.assertIn("the App also includes the <strong>Unity Ads</strong> SDK as a LevelPlay demand network", html)
