@@ -126,9 +126,15 @@ class PrivacyAndroidDisclosure(unittest.TestCase):
         self.matches(r"(?i)delete your advertising ID", s10)
         self.lacks("we honor recognized opt-out signals where applicable", s10)
 
+    def test_ios_prayer_times_send_the_approximate_location(self):
+        flat = text_of(HTML)
+        self.has("In iOS version 1.0.22 and later, while location access is on, the App then sends your approximate location", flat)
+        self.has("on Android, it sends only the city and country (not your coordinates)", flat)
+        self.lacks("AlAdhan; city and country only", flat)
+
     def test_last_updated_bumped(self):
-        # Pin updated: October 5 -> October 6, 2026 (AI report paragraph).
-        self.has("Last updated: December 6, 2026", text_of(HTML))
+        # Pin updated: December 6 -> December 23, 2026 (approximate location for prayer times on iOS).
+        self.has("Last updated: December 23, 2026", text_of(HTML))
         self.lacks("October 5, 2026", text_of(HTML))
         self.lacks("October 3, 2026", text_of(HTML))
 
